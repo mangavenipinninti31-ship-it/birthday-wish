@@ -2,21 +2,73 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy Birthday Vyshanvi</title>
+<title>Happy Birthday Vyshanvi 🎂</title>
 <style>
-body{text-align:center;font-family:Arial;background:linear-gradient(45deg,#ff9a9e,#fad0c4,#a18cd1,#fbc2eb)}
-.card{background:white;margin:30px 15px;padding:25px;border-radius:25px}
-h1{font-size:38px;color:#ff1493}
+body{margin:0;text-align:center;font-family:Arial;background:linear-gradient(45deg,#ff9a9e,#fad0c4,#a18cd1,#fbc2eb,#ff9a9e);background-size:400% 400%;animation:bg 6s infinite;color:#333;overflow-x:hidden}
+@keyframes bg{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.card{background:rgba(255,255,255,0.96);margin:25px 15px;padding:25px;border-radius:25px;box-shadow:0 10px 30px rgba(0,0,0,0.3)}
+h1{font-size:40px;color:#ff1493;margin:5px}
+h2{color:#7b2ff7}
+.emoji{font-size:60px;animation:float 2s infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+button{background:#ff1493;color:white;border:none;padding:15px 28px;font-size:18px;border-radius:50px;margin:8px;box-shadow:0 5px 15px rgba(255,20,147,0.4)}
+.wish{background:#fff0f5;padding:18px;border-radius:18px;margin-top:18px;line-height:1.8;font-size:19px;color:#d63384}
+.confetti{position:fixed;top:-10px;font-size:22px;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
 </style>
 </head>
 <body>
+
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/audio/2022/10/25/audio_8c6c0c9d1c.mp3" type="audio/mpeg">
+</audio>
+
 <div class="card">
-<div style="font-size:55px">🎈🎂🎈</div>
-<h1>Happy Birthday Vyshanvi 💖</h1>
+<div class="emoji">🎈🎂🎈</div>
+<p>✨ HAPPY BIRTHDAY ✨</p>
+<h1>Vyshanvi 💖</h1>
 <h2>🎉 Many More Happy Returns 🎉</h2>
-<p>🥳 🎁 🧁 🌸 💐 🦋</p>
-<p>Nuvvu eppudu navvuthu happy ga undali 😍<br>Nee dreams anni true avvali 🌈</p>
-<p>Lots of Love 💖💖<br><b>- From Your Bestie</b></p>
+<p style="font-size:30px">🥳 🎁 🧁 🌸 💐 🦋</p>
+
+<button onclick="playMusic()">🎵 Music Play Chey 🎵</button>
+<br>
+<button onclick="showMsg()">💌 Surprise Message Chudu</button>
+
+<div id="msg" style="display:none" class="wish">
+🎂 <b>Happy Birthday Vyshanvi!</b> 🎂<br><br>
+Nuvvu eppudu ilane navvuthu, happy ga undali 😍<br>
+Nee life lo anni manchi jaragali ✨<br>
+Nee dreams anni true avvali 🌈<br>
+Nuvvu naku chala special 💖<br>
+Nee smile eppudu ilane undali 😊<br><br>
+Lots of Love 💖💖💖<br>
+<b>- From Your Bestie</b>
 </div>
+
+<p style="margin-top:20px">Made with 💜 for Vyshanvi</p>
+</div>
+
+<script>
+function playMusic(){
+  var m=document.getElementById('music');
+  m.play();
+  alert('Music Start Ayindhi 🎵🎉');
+}
+function showMsg(){
+  document.getElementById('msg').style.display='block';
+  playMusic();
+}
+// Confetti
+var emojis=['🎉','🎈','💖','🌸','✨','🎁'];
+for(var i=0;i<30;i++){
+  var s=document.createElement('div');
+  s.className='confetti';
+  s.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+  s.style.left=Math.random()*100+'vw';
+  s.style.animationDuration=(Math.random()*3+2)+'s';
+  s.style.animationDelay=Math.random()*2+'s';
+  document.body.appendChild(s);
+}
+</script>
 </body>
 </html>
